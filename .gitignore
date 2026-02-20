@@ -1,0 +1,4 @@
+/vendor/
+credentials.json
+/python-tapo/
+*.key
