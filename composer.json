@@ -2,6 +2,7 @@
     "name": "tapo/tapo-php",
     "description": "PHP library for TP-Link Tapo smart plugs/bulbs (P100, P105, P110, L530)",
     "type": "library",
+    "version": "1.0.0",
     "license": "MIT",
     "require": {
         "php": ">=8.1",
