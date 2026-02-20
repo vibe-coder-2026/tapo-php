@@ -15,7 +15,7 @@ $creds = json_decode(file_get_contents($credsFile), true);
 // --- Parse args ---
 if ($argc < 3) {
     fwrite(STDERR, "Usage: php test_live.php <hostname> <command>\n");
-    fwrite(STDERR, "Commands: info, on, off, toggle, status, energy\n");
+    fwrite(STDERR, "Commands: info, on, off, toggle, status, energy, rename <name>\n");
     exit(1);
 }
 
@@ -62,8 +62,18 @@ switch ($command) {
         echo "Today runtime: " . $energy['today_runtime'] . " min\n";
         break;
 
+    case 'rename':
+        if ($argc < 4) {
+            fwrite(STDERR, "Usage: php test_live.php <hostname> rename <new_name>\n");
+            exit(1);
+        }
+        $newName = $argv[3];
+        $plug->request('set_device_info', ['nickname' => base64_encode($newName)]);
+        echo "Renamed to: {$newName}\n";
+        break;
+
     default:
         fwrite(STDERR, "Unknown command: {$command}\n");
-        fwrite(STDERR, "Commands: info, on, off, toggle, status, energy\n");
+        fwrite(STDERR, "Commands: info, on, off, toggle, status, energy, rename <name>\n");
         exit(1);
 }
