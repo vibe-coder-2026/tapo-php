@@ -7,6 +7,9 @@ namespace Tapo\Protocol;
 /**
  * NEW protocol for modern Tapo devices.
  * Uses seed-based handshake, AES-128-CBC with rotating IV, and SHA256 signatures.
+ *
+ * Based on Python implementation:
+ * https://github.com/almottier/TapoP100/commit/04c452fd8af9d8505e4177ba3df157372ce3ee0c
  */
 class AuthProtocol
 {

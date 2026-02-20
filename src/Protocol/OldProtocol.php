@@ -7,6 +7,9 @@ namespace Tapo\Protocol;
 /**
  * OLD protocol for legacy Tapo devices.
  * Uses RSA-1024 key exchange, AES-128-CBC with static IV, and token-based auth.
+ *
+ * Based on Python implementation:
+ * https://github.com/almottier/TapoP100/commit/04c452fd8af9d8505e4177ba3df157372ce3ee0c
  */
 class OldProtocol
 {
