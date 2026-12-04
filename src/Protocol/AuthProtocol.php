@@ -22,7 +22,6 @@ class AuthProtocol
     private ?int $seq = null;
     private ?string $sig = null;
 
-    private string $cookieFile;
     private \CurlHandle $curl;
 
     public function __construct(string $address, string $username, string $password)
@@ -31,12 +30,10 @@ class AuthProtocol
         $this->username = $username;
         $this->password = $password;
 
-        $this->cookieFile = tempnam(sys_get_temp_dir(), 'tapo_cookie_');
         $this->curl = curl_init();
         curl_setopt_array($this->curl, [
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_COOKIEJAR => $this->cookieFile,
-            CURLOPT_COOKIEFILE => $this->cookieFile,
+            CURLOPT_COOKIEFILE => '', // in-memory cookie engine, no temp file
             CURLOPT_TIMEOUT => 3,
             CURLOPT_CONNECTTIMEOUT => 1,
         ]);
@@ -45,9 +42,6 @@ class AuthProtocol
     public function __destruct()
     {
         curl_close($this->curl);
-        if (file_exists($this->cookieFile)) {
-            unlink($this->cookieFile);
-        }
     }
 
     private function calcAuthHash(string $username, string $password): string

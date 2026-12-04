@@ -26,7 +26,6 @@ class OldProtocol
     private \OpenSSLAsymmetricKey $keypair;
     private string $keypairFile;
 
-    private string $cookieFile;
     private \CurlHandle $curl;
 
     public function __construct(
@@ -43,12 +42,10 @@ class OldProtocol
 
         $this->createKeypair();
 
-        $this->cookieFile = tempnam(sys_get_temp_dir(), 'tapo_cookie_');
         $this->curl = curl_init();
         curl_setopt_array($this->curl, [
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_COOKIEJAR => $this->cookieFile,
-            CURLOPT_COOKIEFILE => $this->cookieFile,
+            CURLOPT_COOKIEFILE => '', // in-memory cookie engine, no temp file
             CURLOPT_TIMEOUT => 3,
             CURLOPT_CONNECTTIMEOUT => 1,
         ]);
@@ -57,9 +54,6 @@ class OldProtocol
     public function __destruct()
     {
         curl_close($this->curl);
-        if (file_exists($this->cookieFile)) {
-            unlink($this->cookieFile);
-        }
     }
 
     private static function uuidv4(): string
