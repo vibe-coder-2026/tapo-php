@@ -42,7 +42,11 @@ class KasaDevice
 
     public function request(array $command): array
     {
-        $socket = stream_socket_client(
+        // @-suppressed: stream_socket_client() emits an E_WARNING on failure
+        // before returning false; the RuntimeException below carries the same
+        // $errstr/$errno, so callers get one clean exception instead of a
+        // warning + exception per failed poll.
+        $socket = @stream_socket_client(
             "tcp://{$this->address}:{$this->port}",
             $errno,
             $errstr,
